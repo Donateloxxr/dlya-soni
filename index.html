@@ -3,686 +3,885 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Маленький сайт с большим признанием для Сони — о внимании, нежности и любви на расстоянии.">
-  <meta name="theme-color" content="#fcf5ef">
-  <title>Для Сони ♡</title>
+  <meta name="description" content="С Новым годом, любимая Соня! Маленький сайт с тёплыми словами, пожеланиями и сюрпризом — только для тебя.">
+  <meta name="theme-color" content="#060716">
+  <meta property="og:title" content="С Новым годом, любимая Соня!">
+  <meta property="og:description" content="Немного волшебства, тёплых слов и один маленький сюрприз — только для Сони.">
+  <title>С Новым годом, любимая Соня!</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
-  <noscript><style>.intro{display:none!important}.hero-anim{opacity:1!important;transform:none!important}</style></noscript>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}.countdown__celebrate,[hidden]{display:none!important}</style></noscript>
 </head>
 <body>
 
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
-  <!-- ===== ПРЕЛЮДИЯ: КОНВЕРТ ===== -->
-  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Письмо для Сони">
-    <div class="intro__bg" aria-hidden="true">
-      <span class="intro__blob intro__blob--1"></span>
-      <span class="intro__blob intro__blob--2"></span>
-      <span class="intro__word">люблю</span>
-      <span class="intro__spark intro__spark--1">✦</span>
-      <span class="intro__spark intro__spark--2">✦</span>
-      <span class="intro__spark intro__spark--3">✧</span>
-      <span class="intro__spark intro__spark--4">✦</span>
-    </div>
+  <!-- SVG-спрайт -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 2.5c.5 4.9 2.6 7.4 8.5 8.5-5.9 1.1-8 3.6-8.5 8.5-.5-4.9-2.6-7.4-8.5-8.5 5.9-1.1 8-3.6 8.5-8.5Z" fill="currentColor"/>
+      <path d="M19 16.2c.2 1.8 1 2.8 3 3.3-2 .4-2.8 1.4-3 3.2-.2-1.8-1-2.8-3-3.2 2-.5 2.8-1.5 3-3.3Z" fill="currentColor" opacity=".7"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 2.8 2.7 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.1 6.5 20l1.1-6.2L3.1 9.4l6.2-.9L12 2.8Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.4S3.8 15.6 3.8 9.3A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 8.2 3c0 6.3-8.2 11.1-8.2 11.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart-solid" viewBox="0 0 24 24">
+      <path d="M12 20.6S3.4 15.5 3.4 9A5 5 0 0 1 12 5.8 5 5 0 0 1 20.6 9c0 6.5-8.6 11.6-8.6 11.6Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 4.5v14M6.5 13 12 18.5 17.5 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5.5" width="18" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="m4.5 8 6.4 4.8a1.9 1.9 0 0 0 2.2 0L19.5 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-snowflake" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/>
+        <path d="m9.4 4.3 2.6 2.2 2.6-2.2M9.4 19.7l2.6-2.2 2.6 2.2M5 10.2l.6-3.3-3-1.5M19 13.8l-.6 3.3 3 1.5M19 10.2l-.6-3.3 3-1.5M5 13.8l.6 3.3-3 1.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M8.2 14.2c.9 1.7 2.2 2.5 3.8 2.5s2.9-.8 3.8-2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M8.5 9.3h.01M15.5 9.3h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M18.4 4.2c.2 1.5.8 2.2 2.3 2.5-1.5.3-2.1 1-2.3 2.5-.2-1.5-.8-2.2-2.3-2.5 1.5-.3 2.1-1 2.3-2.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-music" viewBox="0 0 24 24">
+      <path d="M9.2 17.6V6.3l9.4-2v11.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="6.6" cy="17.8" rx="2.8" ry="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <ellipse cx="16" cy="15.7" rx="2.8" ry="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M9.2 9.8l9.4-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24">
+      <path d="M12 12c-2.2-3.2-4-4.7-6.2-4.7a4.7 4.7 0 0 0 0 9.4c2.2 0 4-1.5 6.2-4.7Zm0 0c2.2 3.2 4 4.7 6.2 4.7a4.7 4.7 0 0 0 0-9.4c-2.2 0-4 1.5-6.2 4.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24">
+      <rect x="3.5" y="9" width="17" height="11.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <rect x="2.5" y="6" width="19" height="4.4" rx="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 6v14.5M12 6c-2.8 0-4.6-.8-4.6-2.2C7.4 2.5 9 2.4 10 3.1c1 .7 2 2.9 2 2.9Zm0 0c2.8 0 4.6-.8 4.6-2.2 0-1.3-1.6-1.4-2.6-.7-1 .7-2 2.9-2 2.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6.5 6.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path d="M9.5 3.2c.4 3.5 1.9 5.3 6 6.1-4.1.8-5.6 2.6-6 6.1-.4-3.5-1.9-5.3-6-6.1 4.1-.8 5.6-2.6 6-6.1Z" fill="currentColor"/>
+      <path d="M18.2 13.2c.2 2 1 3 3.1 3.5-2.1.5-2.9 1.5-3.1 3.5-.2-2-1-3-3.1-3.5 2.1-.5 2.9-1.5 3.1-3.5Z" fill="currentColor" opacity=".75"/>
+    </symbol>
+  </svg>
 
-    <div class="intro__inner">
-      <div class="intro__top">
-        <span class="intro__pill">
-          <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
-          для Сони
-        </span>
-        <p class="intro__script">у меня есть кое-что для тебя…</p>
-      </div>
-
-      <button class="envelope" id="openLetter" type="button" aria-label="Открыть письмо для Сони">
-        <span class="envelope__shadow" aria-hidden="true"></span>
-        <span class="envelope__back" aria-hidden="true"></span>
-        <span class="envelope__letter" aria-hidden="true">
-          <span class="envelope__letter-to">Соне</span>
-          <span class="envelope__letter-line"></span>
-          <span class="envelope__letter-sub">с любовью ♡</span>
-        </span>
-        <span class="envelope__pocket" aria-hidden="true">
-          <span class="envelope__side envelope__side--l"></span>
-          <span class="envelope__side envelope__side--r"></span>
-          <span class="envelope__bottom"></span>
-        </span>
-        <span class="envelope__flap" aria-hidden="true"></span>
-        <span class="envelope__seal" aria-hidden="true">С</span>
-      </button>
-
-      <p class="intro__hint">
-        <span class="intro__hint-line" aria-hidden="true"></span>
-        нажми на письмо, чтобы открыть
-        <span class="intro__hint-line" aria-hidden="true"></span>
-      </p>
-    </div>
+  <!-- Фон: сияние, звёзды, снег -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__aurora aurora--1"></div>
+    <div class="scene__aurora aurora--2"></div>
+    <div class="scene__aurora aurora--3"></div>
+    <div class="scene__aurora aurora--4"></div>
+    <div class="scene__bokeh bokeh--1"></div>
+    <div class="scene__bokeh bokeh--2"></div>
+    <div class="scene__bokeh bokeh--3"></div>
+    <div class="scene__bokeh bokeh--4"></div>
+    <div class="scene__bokeh bokeh--5"></div>
+    <div class="scene__bokeh bokeh--6"></div>
+    <div class="scene__comet comet--1"></div>
+    <div class="scene__comet comet--2"></div>
+    <canvas id="skyCanvas"></canvas>
+    <div class="scene__vignette"></div>
+    <div class="scene__grain"></div>
   </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
-  <!-- ===== ШАПКА ===== -->
+  <!-- Шапка -->
   <header class="site-header" id="siteHeader">
-    <div class="container header__inner">
-      <a class="logo" href="#home" aria-label="Для Сони — на главную">
-        <span class="logo__script">для Сони</span>
-        <svg class="icon logo__heart" aria-hidden="true"><use href="#i-heart"></use></svg>
+    <div class="dock glass">
+      <a class="brand" href="#home" aria-label="Для Сони с любовью — на главную">
+        <span class="brand__mark" aria-hidden="true"><svg><use href="#i-heart-solid"></use></svg></span>
+        <span class="brand__text">
+          <span class="brand__name">для Сони</span>
+          <span class="brand__sub">с любовью</span>
+        </span>
       </a>
 
       <nav class="nav" aria-label="Основная навигация">
-        <a class="nav__link" href="#letter">Письмо</a>
-        <a class="nav__link" href="#promises">Обещания</a>
-        <a class="nav__link" href="#distance">Расстояние</a>
+        <a class="nav__link is-active" href="#home">Главная</a>
         <a class="nav__link" href="#reasons">Причины</a>
-        <a class="nav__link" href="#hug">Обнимашки</a>
+        <a class="nav__link" href="#letter">Письмо</a>
+        <a class="nav__link" href="#wishes">Желания</a>
+        <a class="nav__link" href="#gift">Подарок</a>
       </nav>
 
-      <div class="header__actions">
-        <button class="music-btn" id="musicToggle" type="button" aria-pressed="false" aria-label="Включить мелодию" title="Включить мелодию">
-          <span class="music-btn__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="music-btn__label">мелодия</span>
-        </button>
-        <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Открыть меню">
-          <svg class="icon menu-btn__open" aria-hidden="true"><use href="#i-menu"></use></svg>
-          <svg class="icon menu-btn__close" aria-hidden="true"><use href="#i-close"></use></svg>
+      <div class="dock__actions">
+        <a class="dock__cta" href="#gift">
+          <svg aria-hidden="true"><use href="#i-gift"></use></svg>
+          <span>Сюрприз</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
         </button>
       </div>
     </div>
 
-    <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация" aria-hidden="true">
-      <a class="mobile-nav__link" href="#letter"><span>01</span> Письмо</a>
-      <a class="mobile-nav__link" href="#promises"><span>02</span> Обещания</a>
-      <a class="mobile-nav__link" href="#distance"><span>03</span> Расстояние</a>
-      <a class="mobile-nav__link" href="#reasons"><span>04</span> Причины</a>
-      <a class="mobile-nav__link" href="#hug"><span>05</span> Обнимашки</a>
+    <nav class="mobile-menu glass" id="mobileMenu" aria-label="Мобильная навигация" aria-hidden="true">
+      <a href="#home" class="is-active"><span>Главная</span><small>01</small></a>
+      <a href="#reasons"><span>Причины</span><small>02</small></a>
+      <a href="#letter"><span>Письмо</span><small>03</small></a>
+      <a href="#wishes"><span>Желания</span><small>04</small></a>
+      <a href="#gift"><span>Подарок</span><small>05</small></a>
+      <p class="mobile-menu__note">Сделано с любовью для Сони <span>♡</span></p>
     </nav>
   </header>
 
   <main id="main">
 
-    <!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+    <!-- ===== HERO ===== -->
     <section class="hero" id="home" aria-labelledby="heroTitle">
       <div class="container hero__grid">
-        <div class="hero__copy">
-          <span class="eyebrow hero-anim" style="--d:.05s">
-            <span class="eyebrow__dot" aria-hidden="true"></span>
-            только для Сони · с любовью
-          </span>
 
-          <h1 class="hero__title hero-anim" id="heroTitle" tabindex="-1" style="--d:.14s">
-            Соня,<br>
-            мне очень<br>
-            <em>жаль…
-              <svg class="title-swoosh" viewBox="0 0 240 22" aria-hidden="true" preserveAspectRatio="none">
-                <path d="M4 14 C50 3 96 6 126 10 C166 15 202 12 236 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-              </svg>
-            </em>
+        <div class="hero__content">
+          <div class="hero__badge glass reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Новый год <span data-ny-year>2027</span></span>
+            <span class="badge__sep" aria-hidden="true"></span>
+            <span>только для Сони</span>
+          </div>
+
+          <h1 class="hero__title reveal" id="heroTitle" style="--delay:.08s">
+            <span class="hero__line hero__line--top">С Новым годом,</span>
+            <span class="hero__line hero__line--mid">моя любимая</span>
+            <span class="hero__line hero__line--name">
+              <span class="hero__name">Соня</span>
+              <svg class="hero__heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart-solid"></use></svg>
+            </span>
           </h1>
 
-          <p class="hero__lead hero-anim" style="--d:.28s">
-            Я знаю, что в последнее время уделял тебе <strong>слишком мало внимания</strong> — даже когда мы были на связи. И мне по-настоящему больно от того, что из-за меня у тебя портится настроение.
+          <p class="hero__lead reveal" style="--delay:.16s">
+            Пусть этот год принесёт тебе столько же тепла и света, сколько ты даришь мне — даже на расстоянии.
+            Здесь — немного красивых слов, пожеланий и один маленький сюрприз.
           </p>
 
-          <p class="hero__sub hero-anim" style="--d:.38s">
-            Мне жаль, что у нас такое общение — через экран, когда видимся только по выходным. И мне жаль, что я сам редко предлагаю позвонить, а когда мы говорим, бываю холодным — хотя очень хочу с тобой говорить. Ты не должна просить тепла. Я хочу давать его сам — каждый день, даже на расстоянии.
-          </p>
-
-          <div class="hero__actions hero-anim" style="--d:.48s">
+          <div class="hero__actions reveal" style="--delay:.24s">
             <a class="btn btn--primary" href="#letter">
-              Прочитать письмо
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              <svg aria-hidden="true"><use href="#i-mail"></use></svg>
+              Открыть письмо
+              <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
             </a>
-            <a class="btn btn--ghost" href="#hug">
-              <svg class="icon" aria-hidden="true"><use href="#i-heart-line"></use></svg>
-              Обнять через экран
+            <a class="btn btn--glass glass" href="#wishes">
+              <svg aria-hidden="true"><use href="#i-sparkles"></use></svg>
+              Загадать желание
             </a>
           </div>
 
-          <p class="hero__note hero-anim" style="--d:.58s">
-            <span class="hero__note-hearts" aria-hidden="true">
-              <span><svg class="icon"><use href="#i-heart"></use></svg></span>
-              <span><svg class="icon"><use href="#i-flower"></use></svg></span>
-              <span><svg class="icon"><use href="#i-sparkle"></use></svg></span>
-            </span>
-            <span>ты — моя самая любимая причина улыбаться</span>
+          <ul class="hero__stats reveal" style="--delay:.32s" aria-label="Немного цифр для Сони">
+            <li><strong>365</strong><span>дней счастья в новом году нам с тобой предстоит прожить</span></li>
+            <li><strong>∞</strong><span>поводов для смеха</span></li>
+            <li><strong>01</strong><span>самая любимая</span></li>
+          </ul>
+
+          <p class="hero__since reveal" style="--delay:.4s">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>вместе с 21 августа 2026, 19:09</span>
+            <span class="hero__since-heart" aria-hidden="true">♡</span>
           </p>
         </div>
 
-        <div class="hero__art hero-anim" style="--d:.34s" aria-label="Нежный букет роз в арочном портале">
-          <div class="art-arch">
-            <span class="art-arch__moon" aria-hidden="true"></span>
-            <span class="art-arch__star art-arch__star--1" aria-hidden="true">✦</span>
-            <span class="art-arch__star art-arch__star--2" aria-hidden="true">✧</span>
-            <span class="art-arch__star art-arch__star--3" aria-hidden="true">✦</span>
-            <span class="art-arch__star art-arch__star--4" aria-hidden="true">✧</span>
-            <span class="art-arch__star art-arch__star--5" aria-hidden="true">✦</span>
+        <div class="hero__visual reveal" style="--delay:.18s">
+          <div class="globe-stage" id="globeStage">
+            <div class="globe-stage__halo" aria-hidden="true"></div>
+            <div class="orbit orbit--1" aria-hidden="true"></div>
+            <div class="orbit orbit--2" aria-hidden="true"></div>
 
-            <svg class="bouquet" viewBox="0 0 360 440" role="img" aria-label="Букет нежных роз, перевязанный розовой лентой">
-              <defs>
-                <linearGradient id="paperGrad" x1="0" y1="0" x2="0.3" y2="1">
-                  <stop offset="0" stop-color="#fff4ea"/>
-                  <stop offset="0.55" stop-color="#f9ddcf"/>
-                  <stop offset="1" stop-color="#eec0b0"/>
-                </linearGradient>
-                <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#e56e80"/>
-                  <stop offset="1" stop-color="#ae3650"/>
-                </linearGradient>
-                <filter id="bloomShadow" x="-30%" y="-30%" width="160%" height="170%">
-                  <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#5e1c33" flood-opacity="0.28"/>
-                </filter>
-                <symbol id="bloom" viewBox="-50 -50 100 100">
-                  <g style="fill:var(--c1)">
-                    <ellipse cx="0" cy="-21" rx="20" ry="26"/>
-                    <ellipse cx="0" cy="-21" rx="20" ry="26" transform="rotate(60)"/>
-                    <ellipse cx="0" cy="-21" rx="20" ry="26" transform="rotate(120)"/>
-                    <ellipse cx="0" cy="-21" rx="20" ry="26" transform="rotate(180)"/>
-                    <ellipse cx="0" cy="-21" rx="20" ry="26" transform="rotate(240)"/>
-                    <ellipse cx="0" cy="-21" rx="20" ry="26" transform="rotate(300)"/>
+            <div class="gift-chip gift-chip--1 glass"><span>самая красивая</span><svg aria-hidden="true"><use href="#i-sparkle"></use></svg></div>
+            <div class="gift-chip gift-chip--2 glass"><svg aria-hidden="true"><use href="#i-heart-solid"></use></svg><span>самая нежная</span></div>
+            <div class="gift-chip gift-chip--3 glass"><span>самая родная</span><svg aria-hidden="true"><use href="#i-star"></use></svg></div>
+
+            <button class="snowglobe" id="heroGlobe" type="button" aria-label="Потрясти снежный шар для Сони и поймать пожелание">
+              <span class="snowglobe__sphere">
+                <svg class="snowglobe__scene" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+                  <defs>
+                    <clipPath id="heroGlobeClip"><circle cx="250" cy="250" r="250"/></clipPath>
+                    <radialGradient id="hgSky" cx="48%" cy="28%" r="80%">
+                      <stop offset="0" stop-color="#3a3ca6"/>
+                      <stop offset=".42" stop-color="#1b1d63"/>
+                      <stop offset=".78" stop-color="#0d0e38"/>
+                      <stop offset="1" stop-color="#070823"/>
+                    </radialGradient>
+                    <linearGradient id="hgAurora1" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#6ff5e0" stop-opacity="0"/>
+                      <stop offset=".3" stop-color="#72f4df" stop-opacity=".75"/>
+                      <stop offset=".65" stop-color="#8d9bff" stop-opacity=".55"/>
+                      <stop offset="1" stop-color="#ff8fd4" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="hgAurora2" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#ff8fd4" stop-opacity="0"/>
+                      <stop offset=".45" stop-color="#ff9bdb" stop-opacity=".55"/>
+                      <stop offset="1" stop-color="#8bc8ff" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="hgMoon" cx="35%" cy="30%" r="75%">
+                      <stop offset="0" stop-color="#fffdf2"/>
+                      <stop offset=".6" stop-color="#ffe8b5"/>
+                      <stop offset="1" stop-color="#ffc987"/>
+                    </radialGradient>
+                    <linearGradient id="hgHillBack" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#4b50b8"/>
+                      <stop offset="1" stop-color="#242765"/>
+                    </linearGradient>
+                    <linearGradient id="hgHillMid" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#d7e5ff"/>
+                      <stop offset=".55" stop-color="#98b2f0"/>
+                      <stop offset="1" stop-color="#5869bf"/>
+                    </linearGradient>
+                    <linearGradient id="hgSnow" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#f4f8ff"/>
+                      <stop offset=".5" stop-color="#c6d8ff"/>
+                      <stop offset="1" stop-color="#8fa5e8"/>
+                    </linearGradient>
+                    <linearGradient id="hgTree" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#1c9d94"/>
+                      <stop offset=".55" stop-color="#0e5a6d"/>
+                      <stop offset="1" stop-color="#092c4d"/>
+                    </linearGradient>
+                    <linearGradient id="hgTreeLit" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#48e0c4"/>
+                      <stop offset=".5" stop-color="#158a8f"/>
+                      <stop offset="1" stop-color="#0b3e63"/>
+                    </linearGradient>
+                    <radialGradient id="hgWindow" cx="50%" cy="45%" r="65%">
+                      <stop offset="0" stop-color="#fff7c8"/>
+                      <stop offset=".55" stop-color="#ffd479"/>
+                      <stop offset="1" stop-color="#ff9d4d"/>
+                    </radialGradient>
+                    <radialGradient id="hgStar" cx="50%" cy="45%" r="60%">
+                      <stop offset="0" stop-color="#fffbe6"/>
+                      <stop offset=".45" stop-color="#ffd77a"/>
+                      <stop offset="1" stop-color="#ff9d4d"/>
+                    </radialGradient>
+                    <filter id="hgBlur14" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+                    <filter id="hgBlur6" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+                    <filter id="hgGlow" x="-120%" y="-120%" width="340%" height="340%">
+                      <feGaussianBlur stdDeviation="7" result="b"/>
+                      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                    <mask id="hgMoonMask">
+                      <rect width="500" height="500" fill="#000"/>
+                      <circle cx="368" cy="122" r="40" fill="#fff"/>
+                      <circle cx="386" cy="108" r="37" fill="#000"/>
+                    </mask>
+                    <!-- Большая ёлка -->
+                    <g id="hgBigTree">
+                      <rect x="242" y="352" width="16" height="44" rx="6" fill="#3a2a58"/>
+                      <path d="M250 118 C262 148 270 168 282 190 L266 190 C276 210 288 228 300 246 L278 246 C292 268 308 292 326 318 L174 318 C192 292 208 268 222 246 L200 246 C212 228 224 210 234 190 L218 190 C230 168 238 148 250 118Z" fill="url(#hgTreeLit)"/>
+                      <path d="M250 118 C262 148 270 168 282 190 L266 190 C276 210 288 228 300 246 L278 246 C292 268 308 292 326 318 L250 318Z" fill="#06213d" opacity=".28"/>
+                      <path d="M250 124 C241 142 235 156 228 170 C240 164 252 168 262 178 C257 160 254 144 250 124Z" fill="#f6f9ff" opacity=".92"/>
+                      <path d="M216 204 C230 196 246 202 258 214 C250 198 240 188 234 190 Z" fill="#f6f9ff" opacity=".78"/>
+                      <path d="M285 244 C270 236 252 243 238 258 C250 241 264 232 278 246 Z" fill="#f6f9ff" opacity=".7"/>
+                      <path d="M196 310 C222 294 250 300 270 312 C290 300 306 300 322 312 L326 322 L174 322Z" fill="#ffffff" opacity=".9"/>
+                      <g filter="url(#hgGlow)">
+                        <circle cx="224" cy="192" r="4" fill="#ffd36e"/>
+                        <circle cx="273" cy="212" r="4.2" fill="#ff8fcf"/>
+                        <circle cx="206" cy="252" r="4.4" fill="#8fe9ff"/>
+                        <circle cx="264" cy="268" r="4" fill="#ffd36e"/>
+                        <circle cx="302" cy="274" r="4.2" fill="#ff9ed8"/>
+                        <circle cx="225" cy="296" r="4" fill="#ffd36e"/>
+                        <circle cx="282" cy="302" r="4.4" fill="#8fe9ff"/>
+                        <circle cx="250" cy="238" r="4" fill="#fbf4ff"/>
+                      </g>
+                    </g>
+                    <g id="hgSmallTree">
+                      <rect x="146" y="364" width="10" height="30" rx="4" fill="#3a2a58"/>
+                      <path d="M151 268 L175 318 L163 318 L185 354 L117 354 L139 318 L127 318Z" fill="url(#hgTree)"/>
+                      <path d="M151 270 L139 304 C148 298 156 302 162 310 C158 296 154 282 151 270Z" fill="#f3f7ff" opacity=".85"/>
+                      <path d="M122 346 C138 336 154 340 166 348 C172 342 178 342 184 348 L185 355 L117 355Z" fill="#fff" opacity=".88"/>
+                      <circle cx="145" cy="326" r="3.2" fill="#ffd36e" filter="url(#hgGlow)"/>
+                      <circle cx="164" cy="338" r="3.2" fill="#ff9ed8" filter="url(#hgGlow)"/>
+                    </g>
+                  </defs>
+
+                  <g clip-path="url(#heroGlobeClip)">
+                    <rect width="500" height="500" fill="url(#hgSky)"/>
+                    <!-- сияние -->
+                    <ellipse cx="180" cy="90" rx="220" ry="80" fill="#7bf0dd" opacity=".22" filter="url(#hgBlur14)"/>
+                    <path d="M-20 190 C90 100 160 205 255 128 C340 58 410 140 525 95 L525 150 C430 192 345 113 262 180 C160 255 80 160 -20 248Z" fill="url(#hgAurora1)" filter="url(#hgBlur6)" opacity=".85"/>
+                    <path d="M-10 250 C110 182 180 248 280 190 C370 138 430 198 520 158 L520 190 C430 228 360 170 284 222 C180 288 100 224 -10 288Z" fill="url(#hgAurora2)" filter="url(#hgBlur6)" opacity=".7"/>
+                    <!-- луна -->
+                    <circle cx="368" cy="122" r="70" fill="#ffe2a8" opacity=".22" filter="url(#hgBlur14)"/>
+                    <circle cx="368" cy="122" r="40" fill="url(#hgMoon)" mask="url(#hgMoonMask)"/>
+                    <!-- звёзды -->
+                    <g fill="#fff">
+                      <circle cx="80" cy="92" r="2" opacity=".9"/><circle cx="122" cy="58" r="1.5" opacity=".65"/>
+                      <circle cx="190" cy="112" r="1.7" opacity=".8"/><circle cx="232" cy="58" r="1.3" opacity=".6"/>
+                      <circle cx="300" cy="72" r="1.6" opacity=".75"/><circle cx="424" cy="70" r="2.2" opacity=".9"/>
+                      <circle cx="446" cy="152" r="1.5" opacity=".6"/><circle cx="62" cy="170" r="1.7" opacity=".7"/>
+                      <circle cx="148" cy="156" r="1.2" opacity=".65"/><circle cx="318" cy="166" r="1.4" opacity=".55"/>
+                      <circle cx="410" cy="202" r="1.6" opacity=".65"/><circle cx="100" cy="228" r="1.4" opacity=".5"/>
+                    </g>
+                    <g fill="#ffe9c2" filter="url(#hgGlow)">
+                      <path d="M118 86 l2.4 5 5.2.8-3.8 3.6.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.6 5.2-.8Z" opacity=".9"/>
+                      <path d="M426 106 l1.8 3.8 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6Z" opacity=".8"/>
+                    </g>
+                    <!-- дальние горы -->
+                    <path d="M0 372 C52 336 96 350 142 318 C190 284 232 332 282 308 C334 282 384 328 432 304 C464 290 486 312 500 306 L500 500 L0 500Z" fill="url(#hgHillBack)" opacity=".9"/>
+                    <path d="M70 332 C92 318 104 324 122 308 L136 322 C118 332 98 326 84 342Z" fill="#dfe9ff" opacity=".45"/>
+                    <path d="M268 316 C294 300 308 308 330 292 L346 312 C322 320 300 314 282 328Z" fill="#dfe9ff" opacity=".4"/>
+                    <!-- домик -->
+                    <g>
+                      <ellipse cx="108" cy="390" rx="64" ry="14" fill="#ffcf7d" opacity=".22" filter="url(#hgBlur6)"/>
+                      <rect x="80" y="360" width="56" height="38" rx="4" fill="#2a2358"/>
+                      <path d="M72 362 L108 334 L144 362Z" fill="#f1f5ff"/>
+                      <path d="M72 362 L108 334 L144 362 L136 362 L108 342 L80 362Z" fill="#b9c9f2"/>
+                      <rect x="94" y="371" width="13" height="14" rx="2.5" fill="url(#hgWindow)" filter="url(#hgGlow)"/>
+                      <rect x="115" y="375" width="10" height="12" rx="2" fill="url(#hgWindow)"/>
+                      <rect x="104" y="337" width="8" height="16" rx="2" fill="#3a316e"/>
+                      <circle cx="117" cy="322" r="5" fill="#fff" opacity=".28" filter="url(#hgBlur6)"/>
+                      <circle cx="111" cy="314" r="4" fill="#fff" opacity=".25" filter="url(#hgBlur6)"/>
+                      <circle cx="122" cy="304" r="3.5" fill="#fff" opacity=".2" filter="url(#hgBlur6)"/>
+                    </g>
+                    <!-- средний снежный склон -->
+                    <path d="M0 404 C62 376 118 398 180 386 C250 372 310 396 376 380 C430 367 470 384 500 376 L500 500 L0 500Z" fill="url(#hgHillMid)"/>
+                    <use href="#hgSmallTree"/>
+                    <use href="#hgBigTree"/>
+                    <!-- правые маленькие ёлки -->
+                    <g>
+                      <rect x="374" y="372" width="9" height="26" rx="3.5" fill="#3a2a58"/>
+                      <path d="M378 304 L396 340 L387 340 L404 368 L352 368 L369 340 L360 340Z" fill="url(#hgTreeLit)"/>
+                      <path d="M378 306 L367 332 C375 327 381 331 386 337 C383 326 380 316 378 306Z" fill="#f5f8ff" opacity=".85"/>
+                      <circle cx="373" cy="350" r="3" fill="#ffd36e" filter="url(#hgGlow)"/>
+                      <circle cx="388" cy="358" r="2.8" fill="#ff9ed8" filter="url(#hgGlow)"/>
+                      <rect x="444" y="380" width="7" height="20" rx="3" fill="#3a2a58"/>
+                      <path d="M447 336 L462 364 L455 364 L469 388 L425 388 L439 364 L432 364Z" fill="url(#hgTree)"/>
+                      <path d="M430 380 C442 372 452 376 460 382 L468 388 L425 388Z" fill="#fff" opacity=".82"/>
+                    </g>
+                    <!-- передний снег -->
+                    <path d="M0 432 C78 402 152 438 236 420 C322 402 394 434 500 408 L500 500 L0 500Z" fill="url(#hgSnow)"/>
+                    <path d="M68 452 C112 442 148 448 188 438" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+                    <path d="M300 456 C350 446 390 456 438 444" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+                    <!-- подарки под ёлкой -->
+                    <g>
+                      <rect x="290" y="378" width="32" height="24" rx="4" fill="#ff8fcf"/>
+                      <rect x="303" y="378" width="6" height="24" fill="#ffe3a6"/>
+                      <rect x="286" y="374" width="40" height="8" rx="3.5" fill="#ffb1de"/>
+                      <path d="M306 374c-7-8-14-4-9 1 3 3 9 0 9 0Zm0 0c7-8 14-4 9 1-3 3-9 0-9 0Z" fill="#ffe3a6"/>
+                      <rect x="322" y="388" width="23" height="17" rx="3" fill="#8d9bff"/>
+                      <rect x="331" y="388" width="4.5" height="17" fill="#fff1c9"/>
+                    </g>
+                    <!-- маленькая звёздочка на верхушке большой ёлки -->
+                    <g filter="url(#hgGlow)">
+                      <path d="M250 72 l6.5 14 15.5 2.2-11.2 10.8 2.7 15.3L250 107l-13.5 7.3 2.7-15.3L228 88.2l15.5-2.2Z" fill="url(#hgStar)"/>
+                    </g>
+                    <circle cx="250" cy="94" r="34" fill="#ffe49a" opacity=".28" filter="url(#hgBlur14)"/>
                   </g>
-                  <g style="fill:var(--c2)">
-                    <ellipse cx="0" cy="-13" rx="15" ry="19"/>
-                    <ellipse cx="0" cy="-13" rx="15" ry="19" transform="rotate(72)"/>
-                    <ellipse cx="0" cy="-13" rx="15" ry="19" transform="rotate(144)"/>
-                    <ellipse cx="0" cy="-13" rx="15" ry="19" transform="rotate(216)"/>
-                    <ellipse cx="0" cy="-13" rx="15" ry="19" transform="rotate(288)"/>
-                  </g>
-                  <circle r="15" style="fill:var(--c3)"/>
-                  <path d="M-8 -4 C-6 -12 6 -14 10 -5 C13 4 3 11 -4 8 C-10 4 -6 -4 0 -4 C5 -4 6 1 3 3" fill="none" style="stroke:var(--c4)" stroke-width="2.4" stroke-linecap="round"/>
-                </symbol>
-                <symbol id="leaf" viewBox="0 0 100 50">
-                  <path d="M2 25 C22 3 66 0 98 25 C66 50 22 47 2 25Z" fill="currentColor"/>
-                  <path d="M8 25 C34 24 64 25 88 25 M30 25 C38 16 46 12 54 10 M30 25 C38 34 46 38 54 40 M56 25 C62 19 68 16 76 14 M56 25 C62 31 68 34 76 36" fill="none" stroke="#fff5e9" stroke-opacity=".34" stroke-width="1.6" stroke-linecap="round"/>
-                </symbol>
-                <symbol id="daisy" viewBox="-20 -20 40 40">
-                  <g style="fill:var(--d1)">
-                    <ellipse cx="0" cy="-10" rx="4.2" ry="9"/>
-                    <ellipse cx="0" cy="-10" rx="4.2" ry="9" transform="rotate(45)"/>
-                    <ellipse cx="0" cy="-10" rx="4.2" ry="9" transform="rotate(90)"/>
-                    <ellipse cx="0" cy="-10" rx="4.2" ry="9" transform="rotate(135)"/>
-                    <ellipse cx="0" cy="-10" rx="4.2" ry="9" transform="rotate(180)"/>
-                    <ellipse cx="0" cy="-10" rx="4.2" ry="9" transform="rotate(225)"/>
-                    <ellipse cx="0" cy="-10" rx="4.2" ry="9" transform="rotate(270)"/>
-                    <ellipse cx="0" cy="-10" rx="4.2" ry="9" transform="rotate(315)"/>
-                  </g>
-                  <circle r="4.6" style="fill:var(--d2)"/>
-                </symbol>
-              </defs>
+                </svg>
+                <span class="globe-snow" data-globe-snow aria-hidden="true"></span>
+                <span class="snowglobe__glass" aria-hidden="true"></span>
+              </span>
+              <span class="snowglobe__cap" aria-hidden="true"><svg><use href="#i-star"></use></svg></span>
+              <span class="snowglobe__base" aria-hidden="true"><span class="snowglobe__plaque">для Сони <b>♡</b></span></span>
+            </button>
 
-              <!-- стебли -->
-              <g fill="none" stroke="#506b55" stroke-width="4.5" stroke-linecap="round">
-                <path d="M176 372 C162 320 126 226 104 168"/>
-                <path d="M181 372 C178 310 180 200 184 112"/>
-                <path d="M188 372 C208 320 248 226 272 156"/>
-                <path d="M174 372 C160 322 146 268 140 228"/>
-                <path d="M187 372 C210 325 232 272 241 224"/>
-                <path d="M170 372 C138 330 100 272 74 228"/>
-                <path d="M193 372 C226 332 272 276 300 228"/>
-              </g>
-
-              <!-- листья -->
-              <g>
-                <use href="#leaf" width="100" height="50" transform="translate(186 104) rotate(-68) scale(.74)" style="color:#6d8b70"/>
-                <use href="#leaf" width="100" height="50" transform="translate(174 112) rotate(-150) scale(.7)" style="color:#5f7e65"/>
-                <use href="#leaf" width="100" height="50" transform="translate(104 180) rotate(-160) scale(.82)" style="color:#78957b"/>
-                <use href="#leaf" width="100" height="50" transform="translate(274 162) rotate(-6) scale(.8)" style="color:#617f67"/>
-                <use href="#leaf" width="100" height="50" transform="translate(112 252) rotate(160) scale(.74)" style="color:#8ea58b"/>
-                <use href="#leaf" width="100" height="50" transform="translate(260 250) rotate(15) scale(.76)" style="color:#6d8b70"/>
-                <use href="#leaf" width="100" height="50" transform="translate(146 240) rotate(140) scale(.6)" style="color:#8ea58b"/>
-                <use href="#leaf" width="100" height="50" transform="translate(230 86) rotate(-50) scale(.56)" style="color:#8ea58b"/>
-                <use href="#leaf" width="100" height="50" transform="translate(88 216) rotate(195) scale(.56)" style="color:#5f7e65"/>
-              </g>
-
-              <!-- упаковка -->
-              <path d="M82 258 C120 282 240 282 278 258 L216 392 C200 404 160 404 144 392 Z" fill="url(#paperGrad)"/>
-              <path d="M82 258 C120 282 240 282 278 258 C236 274 124 274 82 258Z" fill="#e2b5a6" opacity=".6"/>
-              <g fill="none" stroke="#dfb3a5" stroke-width="1.5" opacity=".85">
-                <path d="M154 394 C158 342 164 300 168 278"/>
-                <path d="M208 394 C202 342 196 300 192 278"/>
-                <path d="M181 398 L180 280" opacity=".6"/>
-              </g>
-              <g fill="#dc9e99" opacity=".6">
-                <path d="M0 0 C-2 -4 -8 -3 -8 2 C-8 7 -2 10 0 13 C2 10 8 7 8 2 C8 -3 2 -4 0 0Z" transform="translate(144 322) rotate(-14) scale(.62)"/>
-                <path d="M0 0 C-2 -4 -8 -3 -8 2 C-8 7 -2 10 0 13 C2 10 8 7 8 2 C8 -3 2 -4 0 0Z" transform="translate(214 330) rotate(12) scale(.56)"/>
-                <path d="M0 0 C-2 -4 -8 -3 -8 2 C-8 7 -2 10 0 13 C2 10 8 7 8 2 C8 -3 2 -4 0 0Z" transform="translate(182 300) rotate(6) scale(.48)"/>
-                <path d="M0 0 C-2 -4 -8 -3 -8 2 C-8 7 -2 10 0 13 C2 10 8 7 8 2 C8 -3 2 -4 0 0Z" transform="translate(163 352) rotate(-8) scale(.44)"/>
-              </g>
-
-              <!-- лента -->
-              <path d="M180 352 C168 366 156 388 144 410 C158 405 170 395 180 372 Z" fill="url(#ribbonGrad)"/>
-              <path d="M180 352 C194 366 210 386 225 403 C212 398 198 390 182 372 Z" fill="url(#ribbonGrad)"/>
-              <path d="M180 350 C158 328 130 334 134 354 C138 374 164 366 180 352 Z" fill="#de5d73"/>
-              <path d="M180 350 C202 328 230 334 226 354 C222 374 196 366 180 352 Z" fill="#e67485"/>
-              <path d="M143 350 C149 342 162 343 172 349" fill="none" stroke="#f8a7ac" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-              <path d="M217 350 C211 342 198 343 188 349" fill="none" stroke="#f8a7ac" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-              <ellipse cx="180" cy="352" rx="9" ry="10" fill="#bd4059"/>
-              <path d="M175 349 C177 346 182 346 185 349" fill="none" stroke="#f29ca2" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-
-              <!-- цветы -->
-              <g filter="url(#bloomShadow)">
-                <use href="#bloom" x="36" y="182" width="64" height="64" style="--c1:#e89496;--c2:#f5b6b0;--c3:#ffe2d4;--c4:#cf7880"/>
-                <use href="#bloom" x="273" y="181" width="66" height="66" style="--c1:#efac9e;--c2:#f9c9b7;--c3:#ffeadb;--c4:#d58b84"/>
-                <use href="#bloom" x="40" y="94" width="116" height="116" style="--c1:#e9999b;--c2:#f7bdb6;--c3:#ffe2d3;--c4:#d17c83"/>
-                <use href="#bloom" x="216" y="82" width="120" height="120" style="--c1:#f0bfae;--c2:#fad9c6;--c3:#fff2e4;--c4:#d9968a"/>
-                <use href="#bloom" x="116" y="34" width="136" height="136" style="--c1:#c94c64;--c2:#e1667b;--c3:#f39b94;--c4:#a63852"/>
-                <use href="#bloom" x="87" y="167" width="102" height="102" style="--c1:#b63d58;--c2:#d4576e;--c3:#ef8a8c;--c4:#902c48"/>
-                <use href="#bloom" x="189" y="161" width="106" height="106" style="--c1:#eb9690;--c2:#f7b9ae;--c3:#ffe0cf;--c4:#cf7a7d"/>
-              </g>
-
-              <!-- ромашки -->
-              <use href="#daisy" x="316" y="76" width="36" height="36" style="--d1:#fff4e2;--d2:#efb25d"/>
-              <use href="#daisy" x="26" y="112" width="32" height="32" style="--d1:#fff4e2;--d2:#efb25d"/>
-              <use href="#daisy" x="238" y="44" width="28" height="28" style="--d1:#fff4e2;--d2:#efb25d"/>
-
-              <!-- блёстки -->
-              <g fill="#fff7ec">
-                <circle cx="58" cy="272" r="3" opacity=".7"/>
-                <circle cx="296" cy="286" r="2.5" opacity=".65"/>
-                <circle cx="320" cy="128" r="2.2" opacity=".6"/>
-                <circle cx="26" cy="168" r="2.4" opacity=".6"/>
-              </g>
-            </svg>
-
-            <span class="art-arch__glow" aria-hidden="true"></span>
-          </div>
-
-          <div class="art-badge" aria-hidden="true">
-            <svg class="art-badge__ring" viewBox="0 0 120 120">
-              <defs>
-                <path id="badgeCircle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/>
-              </defs>
-              <text>
-                <textPath href="#badgeCircle" startOffset="0" textLength="264" lengthAdjust="spacing">С ЛЮБОВЬЮ • ДЛЯ СОНИ • С ЛЮБОВЬЮ • ДЛЯ СОНИ •</textPath>
-              </text>
-            </svg>
-            <span class="art-badge__center">
-              <svg class="icon"><use href="#i-heart"></use></svg>
-            </span>
-          </div>
-
-          <figure class="polaroid">
-            <span class="polaroid__tape" aria-hidden="true"></span>
-            <div class="polaroid__photo" aria-hidden="true">
-              <svg class="icon polaroid__heart"><use href="#i-heart"></use></svg>
-              <span class="polaroid__spark polaroid__spark--1">✦</span>
-              <span class="polaroid__spark polaroid__spark--2">✧</span>
+            <div class="globe-caption glass" id="globeCaption" aria-live="polite">
+              <svg aria-hidden="true"><use href="#i-sparkles"></use></svg>
+              <span id="globeCaptionText">Нажми на шар — внутри спрятан снегопад желаний</span>
             </div>
-            <figcaption>самая любимая ♡</figcaption>
-          </figure>
+          </div>
+        </div>
+      </div>
 
-          <span class="art-chip" aria-hidden="true">я на связи ♡</span>
+      <a class="hero__scroll" href="#countdown">
+        <span>листай, дальше теплее</span>
+        <svg aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+      </a>
+    </section>
 
-          <span class="art-float art-float--1" aria-hidden="true">
-            <svg class="icon"><use href="#i-heart"></use></svg>
-          </span>
-          <span class="art-float art-float--2" aria-hidden="true">
-            <svg class="icon"><use href="#i-sparkle"></use></svg>
-          </span>
+    <!-- ===== ОБРАТНЫЙ ОТСЧЁТ ===== -->
+    <section class="section countdown-section" id="countdown" aria-labelledby="countdownTitle">
+      <div class="container">
+        <div class="countdown glass spot reveal" data-spot>
+          <div class="countdown__glow" aria-hidden="true"></div>
+          <svg class="countdown__flake" aria-hidden="true"><use href="#i-snowflake"></use></svg>
+
+          <div class="countdown__intro">
+            <span class="eyebrow"><svg aria-hidden="true"><use href="#i-sparkle"></use></svg> волшебство уже близко</span>
+            <h2 id="countdownTitle" data-countdown-title>До Нового года осталось</h2>
+            <p data-countdown-sub>Совсем чуть-чуть — и наступит год, в котором будет ещё больше наших тёплых моментов.</p>
+            <div class="countdown__date">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-countdown-date>01.01.2027 • 00:00</span>
+            </div>
+          </div>
+
+          <div class="countdown__timer" data-countdown-timer role="timer" aria-label="Время до Нового года">
+            <div class="time-cell">
+              <span class="time-cell__num" data-unit="days">00</span>
+              <span class="time-cell__label">дней</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-cell">
+              <span class="time-cell__num" data-unit="hours">00</span>
+              <span class="time-cell__label">часов</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-cell">
+              <span class="time-cell__num" data-unit="minutes">00</span>
+              <span class="time-cell__label">минут</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-cell time-cell--seconds">
+              <span class="time-cell__num" data-unit="seconds">00</span>
+              <span class="time-cell__label">секунд</span>
+            </div>
+          </div>
+
+          <div class="countdown__celebrate" data-countdown-celebrate hidden>
+            <span class="countdown__celebrate-label">уже наступил</span>
+            <strong class="countdown__celebrate-year" data-ny-year>2027</strong>
+            <span class="countdown__celebrate-note">самый тёплый год начинается сегодня</span>
+          </div>
+        </div>
+
+        <div class="love-timer glass spot reveal" data-spot style="--delay:.08s" aria-labelledby="loveTitle">
+          <div class="love-timer__glow" aria-hidden="true"></div>
+          <div class="love-timer__intro">
+            <span class="love-timer__eyebrow"><svg aria-hidden="true"><use href="#i-heart-solid"></use></svg> наша история</span>
+            <h3 class="love-timer__title" id="loveTitle">Мы вместе <em>уже</em></h3>
+            <p class="love-timer__since">
+              <span class="dot" aria-hidden="true"></span>
+              <span>с 21 августа 2026 • 19:09</span>
+            </p>
+            <p class="love-timer__note">
+              <svg aria-hidden="true"><use href="#i-heart"></use></svg>
+              <span>Хоть мы и редко видимся, но мысленно ты всё равно каждую секунду рядом ♡</span>
+            </p>
+          </div>
+
+          <div class="love-timer__counter" data-love-timer role="timer" aria-label="Сколько времени мы вместе">
+            <div class="love-cell">
+              <span class="love-cell__num" data-love="days">0</span>
+              <span class="love-cell__label" data-love-label="days">дней</span>
+            </div>
+            <span class="love-sep" aria-hidden="true">:</span>
+            <div class="love-cell">
+              <span class="love-cell__num" data-love="hours">00</span>
+              <span class="love-cell__label" data-love-label="hours">часов</span>
+            </div>
+            <span class="love-sep" aria-hidden="true">:</span>
+            <div class="love-cell">
+              <span class="love-cell__num" data-love="minutes">00</span>
+              <span class="love-cell__label" data-love-label="minutes">минут</span>
+            </div>
+            <span class="love-sep" aria-hidden="true">:</span>
+            <div class="love-cell love-cell--seconds">
+              <span class="love-cell__num" data-love="seconds">00</span>
+              <span class="love-cell__label" data-love-label="seconds">секунд</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== БЕГУЩАЯ СТРОКА ===== -->
-    <div class="marquee-wrap">
-      <div class="marquee" aria-label="Ты — мой приоритет. Твоя улыбка важнее всего. Я всегда на связи. Больше внимания, больше тепла.">
-        <div class="marquee__track">
-          <div class="marquee__group">
-            <span>ты — мой приоритет</span><i aria-hidden="true">✦</i>
-            <span>твоя улыбка важнее всего</span><i aria-hidden="true">♥</i>
-            <span>я всегда на связи</span><i aria-hidden="true">✦</i>
-            <span>больше внимания</span><i aria-hidden="true">♥</i>
-            <span>больше тепла</span><i aria-hidden="true">✦</i>
-            <span>ты очень любима</span><i aria-hidden="true">♥</i>
+    <!-- ===== ПРИЧИНЫ ===== -->
+    <section class="section reasons" id="reasons" aria-labelledby="reasonsTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow"><svg aria-hidden="true"><use href="#i-heart"></use></svg> только для тебя</span>
+          <h2 id="reasonsTitle">Почему ты — <em>моё чудо</em></h2>
+          <p>Можно перечислять бесконечно. Но начну с самого главного — того, за что я говорю «спасибо» каждый день.</p>
+        </header>
+
+        <div class="reasons__grid">
+          <div class="reason-wrap reason-wrap--7 reveal" style="--delay:.04s">
+            <article class="reason glass tilt" data-accent="pink">
+              <div class="reason__glow" aria-hidden="true"></div>
+              <svg class="reason__watermark" aria-hidden="true"><use href="#i-smile"></use></svg>
+              <div class="reason__top">
+                <span class="reason__icon"><svg aria-hidden="true"><use href="#i-smile"></use></svg></span>
+                <span class="reason__num">01</span>
+              </div>
+              <div class="reason__content">
+                <h3>Твоя улыбка</h3>
+                <p>Освещает даже самые тёмные зимние вечера. С ней любой мороз становится теплее, а плохой день — хорошим.</p>
+              </div>
+            </article>
           </div>
-          <div class="marquee__group" aria-hidden="true">
-            <span>ты — мой приоритет</span><i>✦</i>
-            <span>твоя улыбка важнее всего</span><i>♥</i>
-            <span>я всегда на связи</span><i>✦</i>
-            <span>больше внимания</span><i>♥</i>
-            <span>больше тепла</span><i>✦</i>
-            <span>ты очень любима</span><i>♥</i>
+
+          <div class="reason-wrap reason-wrap--5 reveal" style="--delay:.1s">
+            <article class="reason glass tilt" data-accent="blue">
+              <div class="reason__glow" aria-hidden="true"></div>
+              <svg class="reason__watermark" aria-hidden="true"><use href="#i-eye"></use></svg>
+              <div class="reason__top">
+                <span class="reason__icon"><svg aria-hidden="true"><use href="#i-eye"></use></svg></span>
+                <span class="reason__num">02</span>
+              </div>
+              <div class="reason__content">
+                <h3>Твои глаза</h3>
+                <p>В них хочется встречать каждый Новый год и все рассветы после него.</p>
+              </div>
+            </article>
           </div>
+
+          <div class="reason-wrap reason-wrap--5 reveal" style="--delay:.04s">
+            <article class="reason glass tilt" data-accent="gold">
+              <div class="reason__glow" aria-hidden="true"></div>
+              <svg class="reason__watermark" aria-hidden="true"><use href="#i-music"></use></svg>
+              <div class="reason__top">
+                <span class="reason__icon"><svg aria-hidden="true"><use href="#i-music"></use></svg></span>
+                <span class="reason__num">03</span>
+              </div>
+              <div class="reason__content">
+                <h3>Твой смех</h3>
+                <p>Моя любимая мелодия. Готов слушать её бесконечно — и делать всё, чтобы ты смеялась чаще.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="reason-wrap reason-wrap--7 reveal" style="--delay:.1s">
+            <article class="reason glass tilt" data-accent="cyan">
+              <div class="reason__glow" aria-hidden="true"></div>
+              <svg class="reason__watermark" aria-hidden="true"><use href="#i-infinity"></use></svg>
+              <div class="reason__top">
+                <span class="reason__icon"><svg aria-hidden="true"><use href="#i-infinity"></use></svg></span>
+                <span class="reason__num">04</span>
+              </div>
+              <div class="reason__content">
+                <h3>Твоя нежность</h3>
+                <p>С тобой мир становится тише, добрее и уютнее. Ты умеешь делать обычные дни волшебными — и это мой любимый вид чуда.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="reasons__quote glass spot reveal" data-spot>
+          <svg class="reasons__quote-mark" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+          <p>«С тобой даже обычный вторник <span>похож на праздник»</span></p>
+          <span class="reasons__quote-by">и это только начало</span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- ===== 01 ПИСЬМО ===== -->
-    <section class="letter-sec section" id="letter" aria-labelledby="letterTitle">
-      <div class="container letter-sec__grid">
-        <div class="letter-sec__intro">
-          <span class="kicker" data-reveal><span>01</span> Признание</span>
-          <h2 class="section-title" id="letterTitle" data-reveal style="--delay:80ms">
-            То, что я должен был сказать <em>раньше</em>
-          </h2>
-          <p class="letter-sec__lead" data-reveal style="--delay:160ms">
-            Без оправданий и красивых слов. Просто честно — как есть.
-          </p>
+    <!-- ===== ПИСЬМО ===== -->
+    <section class="section letter" id="letter" aria-labelledby="letterTitle">
+      <div class="container letter__grid">
+        <div class="letter__aside">
+          <header class="section-head section-head--left reveal">
+            <span class="eyebrow"><svg aria-hidden="true"><use href="#i-mail"></use></svg> слова, которые важно сказать</span>
+            <h2 id="letterTitle">Письмо для <em>самой родной</em></h2>
+            <p>Не всё помещается в один тост. Поэтому вот — честно, тепло и от самого сердца.</p>
+          </header>
 
-          <div class="letter-sec__quote" data-reveal style="--delay:240ms">
-            <svg class="icon" aria-hidden="true"><use href="#i-flower"></use></svg>
-            <p>Ты важнее любого «потом».</p>
-            <span>и я это помню</span>
+          <div class="cat-card reveal" style="--delay:.1s">
+            <div class="cat-card__halo" aria-hidden="true"></div>
+            <span class="cat-card__spark cat-card__spark--1" aria-hidden="true"><svg><use href="#i-sparkle"></use></svg></span>
+            <span class="cat-card__spark cat-card__spark--2" aria-hidden="true"><svg><use href="#i-heart-solid"></use></svg></span>
+            <span class="cat-card__spark cat-card__spark--3" aria-hidden="true"><svg><use href="#i-sparkle"></use></svg></span>
+
+            <button class="cat-card__btn" id="catCard" type="button" aria-pressed="false" aria-label="Нажми на котоёночка с сердечком — показать сюрприз" aria-describedby="catCardHint">
+              <span class="cat-card__inner">
+                <span class="cat-card__face cat-card__face--front">
+                  <span class="cat-card__photo">
+                    <img src="assets/images/cat-heart.jpg" alt="" width="736" height="736" loading="lazy" decoding="async">
+                  </span>
+                  <span class="cat-card__tape" aria-hidden="true"></span>
+                  <span class="cat-card__footer cat-card__footer--front">
+                    <span class="cat-card__tap">
+                      <span class="cat-card__tap-heart"><svg aria-hidden="true"><use href="#i-heart-solid"></use></svg></span>
+                      <span class="cat-card__tap-text">Нажми</span>
+                      <span class="cat-card__tap-spark" aria-hidden="true"><svg><use href="#i-sparkle"></use></svg></span>
+                    </span>
+                  </span>
+                </span>
+
+                <span class="cat-card__face cat-card__face--back">
+                  <span class="cat-card__photo">
+                    <img src="assets/images/cats-hug.jpg" alt="" width="736" height="711" loading="lazy" decoding="async">
+                  </span>
+                  <span class="cat-card__tape cat-card__tape--2" aria-hidden="true"></span>
+                  <span class="cat-card__footer cat-card__footer--back">
+                    <span class="cat-card__caption">Котёночек, <em>это мы</em> ^^</span>
+                    <span class="cat-card__caption-sub">даже на расстоянии — вместе ♡</span>
+                  </span>
+                </span>
+              </span>
+            </button>
+
+            <p class="cat-card__hint" id="catCardHint" aria-live="polite">
+              <svg aria-hidden="true"><use href="#i-heart"></use></svg>
+              <span>Нажми на котоёночка с сердечком ♡</span>
+            </p>
           </div>
-
-          <p class="letter-sec__hand" data-reveal style="--delay:300ms">
-            читай медленно, сердцем
-            <svg viewBox="0 0 80 60" aria-hidden="true">
-              <path d="M6 8 C30 14 48 28 58 48 M58 48 L42 44 M58 48 L62 31" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </p>
         </div>
 
-        <article class="letter" data-reveal style="--delay:120ms" aria-label="Письмо для Сони">
-          <span class="letter__tape" aria-hidden="true"></span>
+        <article class="letter__paper glass spot reveal" data-spot style="--delay:.08s" aria-label="Письмо для Сони">
+          <span class="letter__watermark" aria-hidden="true"><svg><use href="#i-heart-solid"></use></svg></span>
+          <div class="letter__paper-top">
+            <span>Письмо № 01 <i>•</i> самое важное</span>
+            <span class="letter__paper-mark">
+              <svg class="letter__flake" aria-hidden="true"><use href="#i-snowflake"></use></svg>
+              <em>31 декабря 2026</em>
+            </span>
+          </div>
 
-          <div class="letter__stamp" aria-hidden="true">
-            <div class="letter__stamp-inner">
-              <svg class="icon"><use href="#i-heart"></use></svg>
-              <span>Соне</span>
-              <small>с любовью</small>
+          <div class="letter__body">
+            <p class="letter__salute">Соня, любимая моя девочка!</p>
+
+            <p><span class="dropcap">С</span> Новым годом! Я так хочу, чтобы этот год стал для тебя по-настоящему волшебным. Пусть он исполняет желания — даже те, о которых ты пока боишься загадать вслух.</p>
+
+            <p>Спасибо, что ты есть. За твою улыбку, за нежность, за то, что рядом — хоть и не физически, но мысленно; с тобой даже обычный вечер превращается в маленький праздник. С тобой я хочу встречать каждый Новый год — и каждый раз находить в тебе что-то новое, чем восхищаться.</p>
+
+            <p>Пусть в этом году будет больше поводов для смеха, меньше тревог и как можно больше тёплых моментов — наших. А поддерживать, смешить и любить я обещаю каждый день. Обнять сейчас, к сожалению, не могу — но в будущем, когда я буду рядом, я буду обнимать тебя каждый день.</p>
+
+            <p>Ты — моё самое любимое чудо. Мне повезло с тобой, и я очень рад, что ты есть у меня. С Новым годом, родная!</p>
+
+            <p class="letter__ps"><strong>P.S.</strong> Если вдруг станет грустно — помни: тебя очень ждут и очень любят.</p>
+
+            <div class="letter__sign">
+              <span class="letter__sign-seal" aria-hidden="true"><svg><use href="#i-heart-solid"></use></svg></span>
+              <span class="letter__sign-text">
+                <span class="letter__sign-script">твой самый любимый мальчик ^^</span>
+                <span class="letter__sign-sub">и всегда рядом — даже на расстоянии</span>
+              </span>
             </div>
-          </div>
-
-          <div class="letter__postmark" aria-hidden="true">
-            <svg viewBox="0 0 120 70">
-              <circle cx="42" cy="35" r="25" fill="none" stroke="currentColor" stroke-width="1.4"/>
-              <circle cx="42" cy="35" r="18" fill="none" stroke="currentColor" stroke-width="1"/>
-              <path d="M70 22 C84 16 98 16 116 20 M70 31 C84 25 98 25 116 29 M70 40 C84 34 98 34 116 38 M70 49 C84 43 98 43 116 47" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-            </svg>
-          </div>
-
-          <p class="letter__hello">Соня, родная,</p>
-
-          <p>Я долго подбирал слова, а потом понял: самое честное — просто сказать. <strong>Прости меня за то, что в последнее время ты получала от меня слишком мало внимания.</strong> Мы и так видимся только по выходным, а всё остальное время — сообщения, редкие звонки и экран. И даже это время я умудрялся отдавать тебе урывками: отвечал на бегу, пропадал в своих делах и не замечал, как ты грустнеешь по ту сторону экрана. Это не твоя вина. Это моя невнимательность — и моя ответственность.</p>
-
-          <p>И ещё одно, самое честное: <strong>прости меня за то, что я так редко тебе звоню.</strong> Я знаю, что мы можем говорить не всегда — только когда твоей мамы нет дома, — но я и сам редко предлагаю позвонить, а иногда могу просто не поговорить. И мне очень жаль, что в звонках я местами бываю холодным. Если из-за этого кажется, что я не хочу говорить, — это совсем не так. Я хочу. Просто я не умею показывать это так, как ты заслуживаешь, и это моя вина, а не твоя.</p>
-
-          <p>Мне по-настоящему жаль, что <em>из-за меня у тебя портится настроение.</em> И мне жаль, что у нас сейчас такое общение: через расстояние, через экран, между делами. Я не говорю, что этого должно быть достаточно. Я говорю, что мне жаль, что всё так. Когда ты замолкаешь или грустнеешь, я вижу это даже в переписке и думаю, как всё исправить. Но сначала я должен признать: причиной был я. Ты не должна ждать внимания как награды за что-то. Ты должна чувствовать себя любимой — просто так, каждый день. Даже на расстоянии.</p>
-
-          <p>Я не прошу тебя улыбаться через силу и не жду, что всё сразу станет как раньше. Просто хочу, чтобы ты знала: я всё вижу, всё понимаю и больше не хочу, чтобы ты чувствовала себя одинокой по ту сторону экрана. Пусть я не могу приехать в любой момент, но я могу быть рядом по-другому: сообщением, видеосвязью, тёплым словом перед сном — и звонком, когда ты можешь говорить. Тёплым, а не холодным.</p>
-
-          <p>Ты — самый важный человек в моей жизни. И я буду учиться любить тебя так, чтобы тебе никогда не приходилось сомневаться в этом — даже когда между нами экран.</p>
-
-          <p class="letter__sign">
-            Крепко-крепко обнимаю — через экран,
-            <span>тот, кто очень тебя любит</span>
-          </p>
-
-          <div class="letter__ps">
-            <span>P.S.</span> Ты — не «одна из». Ты — та самая. И моё внимание — только твоё. Я жалею, что не могу быть рядом чаще, но я здесь. Каждый день, на связи.
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ===== 02 ОБЕЩАНИЯ ===== -->
-    <section class="promises section" id="promises" aria-labelledby="promisesTitle">
+    <!-- ===== ЖЕЛАНИЯ ===== -->
+    <section class="section wishes" id="wishes" aria-labelledby="wishesTitle">
       <div class="container">
-        <div class="panel promises__panel">
-          <span class="promises__bgword" aria-hidden="true">обещаю</span>
+        <header class="section-head reveal">
+          <span class="eyebrow"><svg aria-hidden="true"><use href="#i-sparkle"></use></svg> немного волшебства</span>
+          <h2 id="wishesTitle">Снежный шар <em>желаний</em></h2>
+          <p>Потряси шар — и поймай пожелание, которое уже летит к тебе в новом году.</p>
+        </header>
 
-          <div class="promises__head">
-            <div>
-              <span class="kicker" data-reveal><span>02</span> Обещания</span>
-              <h2 class="section-title" id="promisesTitle" data-reveal style="--delay:80ms">
-                Не слова, а то, что я буду <em>делать</em>
-              </h2>
-            </div>
-            <p class="promises__lead" data-reveal style="--delay:160ms">
-              Я не хочу просто попросить прощения. Я хочу, чтобы ты <strong>чувствовала</strong> перемены — не на словах, а в сообщениях, звонках и мелочах каждый день.
-            </p>
-          </div>
+        <div class="wishes__panel glass spot reveal" data-spot style="--delay:.06s">
+          <div class="wishes__aura wishes__aura--1" aria-hidden="true"></div>
+          <div class="wishes__aura wishes__aura--2" aria-hidden="true"></div>
 
-          <div class="promises__grid">
-            <article class="promise-card" data-reveal style="--delay:80ms">
-              <div class="promise-card__top">
-                <span class="promise-card__icon">
-                  <svg class="icon" aria-hidden="true"><use href="#i-headphones"></use></svg>
-                </span>
-                <span class="promise-card__no">01</span>
-              </div>
-              <h3>Слышать</h3>
-              <p>Спрашивать, как ты, — и правда слушать. Не на бегу, не между сообщениями, а по-настоящему.</p>
-              <span class="promise-card__tag">«потом» больше не работает</span>
-            </article>
+          <div class="wish-globe-wrap">
+            <div class="wish-globe-glow" aria-hidden="true"></div>
+            <button class="wish-globe" id="wishGlobe" type="button" aria-label="Потрясти шар желаний">
+              <svg class="wish-globe__scene" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="wishGlobeClip"><circle cx="200" cy="200" r="200"/></clipPath>
+                  <radialGradient id="wgSky" cx="46%" cy="30%" r="82%">
+                    <stop offset="0" stop-color="#5a2f9d"/>
+                    <stop offset=".45" stop-color="#2b1a69"/>
+                    <stop offset=".8" stop-color="#140e3e"/>
+                    <stop offset="1" stop-color="#09071f"/>
+                  </radialGradient>
+                  <radialGradient id="wgMoon" cx="35%" cy="30%" r="75%">
+                    <stop offset="0" stop-color="#fffef5"/>
+                    <stop offset=".6" stop-color="#ffe8b8"/>
+                    <stop offset="1" stop-color="#ffc27d"/>
+                  </radialGradient>
+                  <linearGradient id="wgHill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f5e9ff"/>
+                    <stop offset=".5" stop-color="#c0b2ff"/>
+                    <stop offset="1" stop-color="#7f7de0"/>
+                  </linearGradient>
+                  <linearGradient id="wgHeart" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff1f9"/>
+                    <stop offset=".35" stop-color="#ff9dd8"/>
+                    <stop offset=".75" stop-color="#ff6fbe"/>
+                    <stop offset="1" stop-color="#c179ff"/>
+                  </linearGradient>
+                  <linearGradient id="wgShoot" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#fff" stop-opacity=".95"/>
+                  </linearGradient>
+                  <filter id="wgBlur10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+                  <filter id="wgBlur18" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
+                  <filter id="wgGlow" x="-120%" y="-120%" width="340%" height="340%">
+                    <feGaussianBlur stdDeviation="6" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                  <mask id="wgMoonMask">
+                    <rect width="400" height="400" fill="#000"/>
+                    <circle cx="284" cy="112" r="38" fill="#fff"/>
+                    <circle cx="301" cy="97" r="35" fill="#000"/>
+                  </mask>
+                </defs>
 
-            <article class="promise-card" data-reveal style="--delay:170ms">
-              <div class="promise-card__top">
-                <span class="promise-card__icon">
-                  <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
-                </span>
-                <span class="promise-card__no">02</span>
-              </div>
-              <h3>Замечать</h3>
-              <p>Твоё настроение, усталость, короткое «нормально» и то, о чём ты молчишь. Быть внимательным к мелочам даже в переписке.</p>
-              <span class="promise-card__tag">внимание живёт в деталях</span>
-            </article>
-
-            <article class="promise-card" data-reveal style="--delay:260ms">
-              <div class="promise-card__top">
-                <span class="promise-card__icon">
-                  <svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg>
-                </span>
-                <span class="promise-card__no">03</span>
-              </div>
-              <h3>Быть на связи</h3>
-              <p>Не только в хорошие дни и не только по выходным. Я буду сам предлагать позвонить, когда ты можешь говорить, — и постараюсь, чтобы ты слышала в звонке тепло, а не холод.</p>
-              <span class="promise-card__tag">тепло, а не холодно</span>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 03 РАССТОЯНИЕ ===== -->
-    <section class="distance section" id="distance" aria-labelledby="distanceTitle">
-      <span class="distance__bgword" aria-hidden="true">скучаю</span>
-      <div class="container distance__grid">
-        <div class="distance__copy">
-          <span class="kicker" data-reveal><span>03</span> Расстояние</span>
-          <h2 class="section-title" id="distanceTitle" data-reveal style="--delay:80ms">
-            Мне жаль, что у нас <em>такое общение</em>
-          </h2>
-          <p class="distance__lead" data-reveal style="--delay:160ms">
-            Не потому, что я жалею о нас. А потому, что ты заслуживаешь большего, чем сообщения урывками, редкие звонки с моей стороны и «доброй ночи» на экране.
-          </p>
-
-          <div class="distance__quote" data-reveal style="--delay:240ms">
-            <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
-            <p>Я жалею, что не могу обнять тебя, когда грустно, что сам редко предлагаю позвонить и бываю холодным, когда мы говорим, — и что между нами сейчас экран, а не расстояние вытянутой руки.</p>
-          </div>
-
-          <p class="distance__after" data-reveal style="--delay:300ms">
-            Но я не жалею, что это ты. И не хочу, чтобы ты привыкала к вниманию урывками и редким звонкам. Если в звонке я кажусь холодным — это не значит, что я не хочу говорить. Я хочу. И буду учиться любить тебя так, чтобы это чувствовалось каждый день — даже через экран.
-          </p>
-        </div>
-
-        <span class="distance__glow" aria-hidden="true"></span>
-
-        <figure class="cat-card" data-reveal style="--delay:140ms">
-          <span class="cat-card__tape" aria-hidden="true"></span>
-          <span class="cat-card__sticker" aria-hidden="true">
-            <svg class="icon"><use href="#i-heart"></use></svg>
-          </span>
-          <div class="cat-card__photo">
-            <img src="assets/sad-cat.png" width="454" height="441" loading="lazy" decoding="async" alt="Грустный серый котёнок сидит в углу — так я выгляжу, когда мы снова не рядом">
-          </div>
-          <figcaption>
-            <span class="cat-card__script">я, когда понимаю, что мы снова не рядом…</span>
-            <span class="cat-card__tag">грустный котик скучает по тебе</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ===== 04 ПРИЧИНЫ ===== -->
-    <section class="reasons section" id="reasons" aria-labelledby="reasonsTitle">
-      <span class="reasons__glow" aria-hidden="true"></span>
-      <span class="reasons__dots" aria-hidden="true"></span>
-
-      <div class="container reasons__grid">
-        <div class="reasons__intro">
-          <span class="kicker kicker--light" data-reveal><span>04</span> Причины</span>
-          <h2 class="section-title section-title--light" id="reasonsTitle" data-reveal style="--delay:80ms">
-            За что я тебя <em>люблю</em>
-          </h2>
-          <p class="reasons__lead" data-reveal style="--delay:160ms">
-            Десять причин — и все они об одном. Нажимай на кнопку, и я скажу ещё.
-          </p>
-
-          <div class="reasons__controls" data-reveal style="--delay:240ms">
-            <button class="btn btn--light" id="nextReason" type="button">
-              Ещё одна причина
-              <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+                <g clip-path="url(#wishGlobeClip)">
+                  <rect width="400" height="400" fill="url(#wgSky)"/>
+                  <ellipse cx="140" cy="70" rx="190" ry="70" fill="#ff8fd4" opacity=".24" filter="url(#wgBlur18)"/>
+                  <ellipse cx="300" cy="250" rx="150" ry="90" fill="#6fd6ff" opacity=".16" filter="url(#wgBlur18)"/>
+                  <!-- луна -->
+                  <circle cx="284" cy="112" r="64" fill="#ffe2ad" opacity=".22" filter="url(#wgBlur10)"/>
+                  <circle cx="284" cy="112" r="38" fill="url(#wgMoon)" mask="url(#wgMoonMask)"/>
+                  <!-- звёзды -->
+                  <g fill="#fff">
+                    <circle cx="64" cy="82" r="2" opacity=".9"/><circle cx="110" cy="48" r="1.4" opacity=".65"/>
+                    <circle cx="160" cy="96" r="1.5" opacity=".7"/><circle cx="224" cy="46" r="1.8" opacity=".85"/>
+                    <circle cx="330" cy="60" r="1.6" opacity=".7"/><circle cx="352" cy="164" r="1.6" opacity=".6"/>
+                    <circle cx="52" cy="170" r="1.5" opacity=".6"/><circle cx="124" cy="148" r="1.3" opacity=".55"/>
+                    <circle cx="200" cy="130" r="1.2" opacity=".55"/><circle cx="318" cy="220" r="1.4" opacity=".5"/>
+                  </g>
+                  <g fill="#ffe6bb" filter="url(#wgGlow)">
+                    <path d="M102 70 l2.6 5.4 5.6.9-4.1 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-3.9 5.6-.9Z"/>
+                    <path d="M336 112 l2 4.2 4.4.7-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.7Z" opacity=".8"/>
+                  </g>
+                  <!-- падающая звезда -->
+                  <g filter="url(#wgGlow)">
+                    <path d="M214 66 L292 92" stroke="url(#wgShoot)" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="214" cy="66" r="3.6" fill="#fff"/>
+                  </g>
+                  <!-- снежные холмы -->
+                  <path d="M0 312 C58 280 112 306 168 288 C228 268 286 300 340 282 C366 274 386 282 400 278 L400 400 L0 400Z" fill="#3d2c86" opacity=".9"/>
+                  <path d="M0 336 C64 306 118 332 184 318 C254 302 310 332 400 308 L400 400 L0 400Z" fill="url(#wgHill)"/>
+                  <path d="M0 364 C72 340 140 368 218 352 C288 338 342 358 400 344 L400 400 L0 400Z" fill="#f5efff" opacity=".92"/>
+                  <!-- ёлочки -->
+                  <g>
+                    <rect x="94" y="322" width="8" height="24" rx="3" fill="#4a337f"/>
+                    <path d="M98 262 L113 292 L105 292 L122 322 L74 322 L91 292 L83 292Z" fill="#2d8d96"/>
+                    <path d="M98 264 89 288 C96 284 102 288 106 294 103 284 100 274 98 264Z" fill="#f5f8ff" opacity=".86"/>
+                    <circle cx="95" cy="308" r="2.6" fill="#ffd36e" filter="url(#wgGlow)"/>
+                    <rect x="304" y="326" width="7" height="20" rx="3" fill="#4a337f"/>
+                    <path d="M307 282 L320 306 L314 306 L327 328 L289 328 L302 306 L296 306Z" fill="#3a78a8"/>
+                    <path d="M292 322 C303 314 314 318 322 324 L327 329 L289 329Z" fill="#fff" opacity=".8"/>
+                  </g>
+                  <!-- сердце-желание -->
+                  <ellipse cx="200" cy="318" rx="74" ry="16" fill="#ff9bd6" opacity=".45" filter="url(#wgBlur10)"/>
+                  <g filter="url(#wgGlow)">
+                    <path d="M200 334 C200 334 152 302 152 264 C152 240 184 232 200 256 C216 232 248 240 248 264 C248 302 200 334 200 334Z" fill="url(#wgHeart)"/>
+                    <path d="M168 258 C174 246 186 244 194 252 C186 252 178 258 174 268 C171 264 169 261 168 258Z" fill="#fff" opacity=".7"/>
+                  </g>
+                  <g fill="#fff" opacity=".9" filter="url(#wgGlow)">
+                    <path d="M128 220 l2 4.4 4.6.7-3.4 3.2.8 4.6-4-2.1-4 2.1.8-4.6-3.4-3.2 4.6-.7Z"/>
+                    <path d="M276 204 l1.5 3.4 3.5.5-2.6 2.4.6 3.5-3-1.6-3 1.6.6-3.5-2.6-2.4 3.5-.5Z"/>
+                  </g>
+                </g>
+              </svg>
+              <span class="globe-snow" data-globe-snow aria-hidden="true"></span>
+              <span class="wish-globe__glass" aria-hidden="true"></span>
             </button>
+            <span class="wish-globe__base glass" aria-hidden="true"><svg><use href="#i-sparkles"></use></svg> потряси меня</span>
           </div>
 
-          <p class="reasons__script" data-reveal style="--delay:300ms">и это только начало…</p>
-
-          <span class="reasons__deco reasons__deco--1" aria-hidden="true">✦</span>
-          <span class="reasons__deco reasons__deco--2" aria-hidden="true">✧</span>
-        </div>
-
-        <div class="reasons__stage" data-reveal style="--delay:150ms">
-          <article class="reason-card" id="reasonCard">
-            <span class="reason-card__tape" aria-hidden="true"></span>
-            <div class="reason-card__top">
-              <span class="reason-card__label">причина</span>
-              <span class="reason-card__num" id="reasonNum">01 <i>/ 10</i></span>
+          <div class="wish-display">
+            <div class="wish-display__meta">
+              <span class="wish-count" id="wishCount">Пожелание 01 / 08</span>
+              <span class="wish-dots" id="wishDots" aria-hidden="true"></span>
             </div>
-            <span class="reason-card__quote" aria-hidden="true">“</span>
-            <div class="reason-card__body">
-              <p class="reason-card__text" id="reasonText" aria-live="polite">За твой смех. Даже в трубке он делает самый серый день светлее.</p>
+            <blockquote class="wish-quote" id="wishQuote" aria-live="polite">
+              <span class="wish-quote__mark" aria-hidden="true">“</span>
+              <span class="wish-quote__text" id="wishQuoteText">Пусть каждый твой день начинается с улыбки.</span>
+            </blockquote>
+            <div class="wish-actions">
+              <button class="btn btn--primary" id="wishBtn" type="button">
+                <svg aria-hidden="true"><use href="#i-sparkles"></use></svg>
+                Потрясти шар
+              </button>
+              <span class="wish-note">или нажми прямо на шар</span>
             </div>
-            <div class="reason-card__bottom">
-              <div class="reason-dots" id="reasonDots" role="group" aria-label="Выбрать причину"></div>
-              <span class="reason-card__script">только твоё ♡</span>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== 05 ОБНИМАШКИ ===== -->
-    <section class="hug section" id="hug" aria-labelledby="hugTitle">
-      <span class="hug__blob hug__blob--1" aria-hidden="true"></span>
-      <span class="hug__blob hug__blob--2" aria-hidden="true"></span>
+    <!-- ===== ПОДАРОК ===== -->
+    <section class="section gift" id="gift" aria-labelledby="giftTitle">
+      <div class="container">
+        <div class="gift__panel glass spot reveal" data-spot>
+          <div class="gift__aura" aria-hidden="true"></div>
 
-      <div class="container hug__inner">
-        <span class="kicker kicker--center" data-reveal><span>05</span> Обнимаю через экран</span>
-        <h2 class="section-title hug__title" id="hugTitle" data-reveal style="--delay:80ms">
-          Иди сюда, я <em>обниму</em>
-        </h2>
-        <p class="hug__lead" data-reveal style="--delay:160ms">
-          Пусть между нами километры и экран — я всё равно рядом. Даже если ты сердишься или пока не готова говорить: я никуда не спешу и никуда не ухожу.
-        </p>
-
-        <div class="hug-stage" data-reveal style="--delay:220ms">
-          <span class="hug-stage__ring hug-stage__ring--1" aria-hidden="true"></span>
-          <span class="hug-stage__ring hug-stage__ring--2" aria-hidden="true"></span>
-          <span class="hug-stage__spark hug-stage__spark--1" aria-hidden="true">✦</span>
-          <span class="hug-stage__spark hug-stage__spark--2" aria-hidden="true">✧</span>
-          <span class="hug-stage__spark hug-stage__spark--3" aria-hidden="true">✦</span>
-
-          <button class="hug-btn" id="hugBtn" type="button" aria-label="Обнять">
-            <svg class="icon hug-btn__heart" aria-hidden="true"><use href="#i-heart"></use></svg>
-            <span class="hug-btn__label">Обнять</span>
-            <span class="hug-btn__hint">нажми</span>
-          </button>
-        </div>
-
-        <p class="hug__message" id="hugMessage" aria-live="polite">Нажми на сердце — и я обниму тебя через экран так крепко, как только смогу.</p>
-        <p class="hug__counter">Ты обняла меня: <strong id="hugCount">0</strong> <span id="hugWord">раз</span></p>
-
-        <div class="sad-note" data-reveal>
-          <div class="sad-note__icon" aria-hidden="true">
-            <svg class="icon"><use href="#i-heart-line"></use></svg>
+          <div class="gift__copy">
+            <span class="eyebrow"><svg aria-hidden="true"><use href="#i-gift"></use></svg> и последнее…</span>
+            <h2 id="giftTitle">У меня есть для тебя <em>подарок</em></h2>
+            <p>Самый главный сюрприз спрятан в этой коробке. Нажми — и загляни внутрь. Обещаю, тебе понравится.</p>
+            <button class="btn btn--primary btn--lg" id="giftBtn" type="button" aria-haspopup="dialog" aria-controls="giftModal">
+              <svg aria-hidden="true"><use href="#i-gift"></use></svg>
+              Развернуть подарок
+            </button>
+            <span class="gift__hint">внутри — кое-что очень важное <span>♡</span></span>
           </div>
-          <div>
-            <p class="sad-note__title">Если тебе всё ещё грустно…</p>
-            <p class="sad-note__text">
-              Я не буду торопить и просить улыбку через силу. Побудь с собой, а когда захочешь — просто напиши мне. Выслушаю без споров и обид — в переписке или в звонке. И пожалуйста, помни: твоя грусть — не помеха для моей любви.
-            </p>
+
+          <div class="gift__visual">
+            <div class="gift-glow" aria-hidden="true"></div>
+            <span class="gift__deco gift__deco--1 glass" aria-hidden="true"><svg><use href="#i-sparkle"></use></svg></span>
+            <span class="gift__deco gift__deco--2 glass" aria-hidden="true"><svg><use href="#i-heart-solid"></use></svg></span>
+            <span class="gift__deco gift__deco--3 glass" aria-hidden="true"><svg><use href="#i-star"></use></svg></span>
+
+            <button class="giftbox" id="giftBox" type="button" aria-label="Развернуть подарок для Сони" aria-haspopup="dialog" aria-controls="giftModal">
+              <span class="giftbox__shadow" aria-hidden="true"></span>
+              <span class="giftbox__lid" aria-hidden="true">
+                <span class="giftbox__lid-band"></span>
+                <span class="giftbox__bow"><i></i><i></i><b></b></span>
+              </span>
+              <span class="giftbox__body" aria-hidden="true">
+                <span class="giftbox__band"></span>
+                <span class="giftbox__shine"></span>
+                <span class="giftbox__gloss"></span>
+                <span class="giftbox__tag">Для Сони <b>♡</b></span>
+              </span>
+            </button>
+            <span class="giftbox-caption">нажми на коробку</span>
           </div>
         </div>
-
-        <p class="hug__closing" data-reveal>Я рядом. <em>Даже через экран.</em></p>
       </div>
     </section>
   </main>
 
   <!-- ===== ПОДВАЛ ===== -->
-  <footer class="site-footer">
-    <div class="container footer__inner">
-      <a class="logo logo--footer" href="#home" aria-label="Для Сони — наверх">
-        <span class="logo__script">для Сони</span>
-        <svg class="icon logo__heart" aria-hidden="true"><use href="#i-heart"></use></svg>
-      </a>
-      <p class="footer__text">с любовью, вниманием и терпением — даже через экран</p>
-      <a class="footer__up" href="#home">
-        Наверх
-        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
-      </a>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner glass">
+        <a class="brand brand--footer" href="#home" aria-label="Для Сони с любовью — наверх">
+          <span class="brand__mark" aria-hidden="true"><svg><use href="#i-heart-solid"></use></svg></span>
+          <span class="brand__text">
+            <span class="brand__name">для Сони</span>
+            <span class="brand__sub">с любовью</span>
+          </span>
+        </a>
+        <p class="footer__note">Сделано с любовью <span>♡</span> специально для самой любимой</p>
+        <a class="footer__up" href="#home" aria-label="Вернуться наверх">
+          <svg aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
-  <!-- слой для сердечек при кликах -->
-  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
+  <!-- ===== МОДАЛЬНОЕ ОКНО ПОДАРКА ===== -->
+  <div class="modal" id="giftModal" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText" tabindex="-1">
+      <div class="modal__glow" aria-hidden="true"></div>
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть подарок">
+        <svg aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
 
-  <!-- ===== SVG-ИКОНКИ ===== -->
-  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
-    <symbol id="i-heart" viewBox="0 0 24 24">
-      <path d="M12 20.5s-7.5-4.6-9.3-9.1C1.3 8 3.2 4.5 6.6 4.5c2 0 3.5 1.1 4.4 2.6.9-1.5 2.4-2.6 4.4-2.6 3.4 0 5.3 3.5 3.9 6.9C19.5 15.9 12 20.5 12 20.5Z" fill="currentColor"/>
-    </symbol>
-    <symbol id="i-heart-line" viewBox="0 0 24 24">
-      <path d="M12 20.3s-7.2-4.4-8.9-8.8C1.6 8.2 3.4 5 6.6 5c1.9 0 3.4 1 4.4 2.5.9-1.5 2.4-2.5 4.4-2.5 3.2 0 5 3.2 3.5 6.5-1.7 4.4-8.9 8.8-8.9 8.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24">
-      <path d="M12 2.5c.7 5.2 2.8 7.3 8 8-5.2.7-7.3 2.8-8 8-.7-5.2-2.8-7.3-8-8 5.2-.7 7.3-2.8 8-8Z" fill="currentColor"/>
-      <path d="M19 16.2c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3Z" fill="currentColor" opacity=".7"/>
-    </symbol>
-    <symbol id="i-flower" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.6">
-        <ellipse cx="12" cy="6.3" rx="2.3" ry="3.6"/>
-        <ellipse cx="12" cy="17.7" rx="2.3" ry="3.6"/>
-        <ellipse cx="6.3" cy="12" rx="3.6" ry="2.3"/>
-        <ellipse cx="17.7" cy="12" rx="3.6" ry="2.3"/>
-        <ellipse cx="7.9" cy="7.9" rx="2.2" ry="3.3" transform="rotate(-45 7.9 7.9)"/>
-        <ellipse cx="16.1" cy="7.9" rx="2.2" ry="3.3" transform="rotate(45 16.1 7.9)"/>
-        <ellipse cx="7.9" cy="16.1" rx="2.2" ry="3.3" transform="rotate(45 7.9 16.1)"/>
-        <ellipse cx="16.1" cy="16.1" rx="2.2" ry="3.3" transform="rotate(-45 16.1 16.1)"/>
-      </g>
-      <circle cx="12" cy="12" r="2.3" fill="currentColor"/>
-    </symbol>
-    <symbol id="i-arrow-down" viewBox="0 0 24 24">
-      <path d="M12 4v15m0 0-5.5-5.5M12 19l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-arrow-up" viewBox="0 0 24 24">
-      <path d="M12 20V5m0 0-5.5 5.5M12 5l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-headphones" viewBox="0 0 24 24">
-      <path d="M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      <rect x="3" y="12.5" width="4.2" height="7" rx="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
-      <rect x="16.8" y="12.5" width="4.2" height="7" rx="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
-      <path d="M9.5 21h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-video" viewBox="0 0 24 24">
-      <rect x="2.8" y="6.2" width="12.8" height="11.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
-      <path d="m15.6 10.4 4.5-2.5a.8.8 0 0 1 1.2.7v6.8a.8.8 0 0 1-1.2.7l-4.5-2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M7.5 10.1c.3 1.5.9 2.1 2.4 2.4-1.5.3-2.1.9-2.4 2.4-.3-1.5-.9-2.1-2.4-2.4 1.5-.3 2.1-.9 2.4-2.4Z" fill="currentColor"/>
-    </symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24">
-      <path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 3.2V17H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M12 14.2s-3-1.8-3-3.7c0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.3.8.2-.5.7-.8 1.3-.8.9 0 1.7.8 1.7 1.8 0 1.9-3 3.7-3 3.7Z" fill="currentColor"/>
-    </symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24">
-      <path d="M4 7.5h16M4 12h16M4 16.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-close" viewBox="0 0 24 24">
-      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </symbol>
-  </svg>
+      <div class="modal__icon" aria-hidden="true">
+        <svg><use href="#i-gift"></use></svg>
+      </div>
+      <span class="modal__eyebrow">подарок распакован</span>
+      <h2 id="modalTitle">С Новым годом,<br><em>любимая Соня!</em></h2>
+      <p id="modalText">Ты — мой главный подарок. В новом году я желаю себе только одного: чтобы ты улыбалась как можно чаще. Всё остальное — дело наживное. Люблю тебя бесконечно и буду любить весь следующий год и так до конца наших дней)</p>
+
+      <div class="modal__actions">
+        <button class="btn btn--primary btn--lg" id="hugBtn" type="button">
+          <svg aria-hidden="true"><use href="#i-heart-solid"></use></svg>
+          <span id="hugBtnText">Обнять крепко-крепко</span>
+        </button>
+        <span class="modal__hug-count" id="hugCount" aria-live="polite">Обнимашек: 0 — пока виртуальных</span>
+        <span class="modal__hug-note">пока обнимаю виртуально, но при встрече обниму по-настоящему ♡</span>
+      </div>
+
+      <div class="modal__sign">твой самый любимый мальчик ^^</div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
